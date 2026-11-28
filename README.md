@@ -14,6 +14,7 @@
 | `D:\tmp\configs-archive-20261128` | 从 Z 盘 configs/ 归档出来的 247 个参考 defconfig |
 | `D:\HStudioEnvironment` | HStudio 集成环境（mingw32 gcc14.1 + SDL2） |
 | `192.168.2.100` (yanwenge/ywg) | Linux 编译主机，板端固件在这里编译 |
+| `D:\meikong-sdk-customer.zip` | 客户交付包（解压到 Z:\ 即用，见 `docs/客户上手指南.md`） |
 
 ## 已完成
 
@@ -21,6 +22,8 @@
 - [x] applications/Kconfig 补注册 bakebox（原厂交付漏了两行）
 - [x] PC 模拟器（mainLocal.exe，800×480）编译通过并运行
 - [x] configs/ 清理：只留美控 mkhmi BL 配置，247 个参考配置归档到 D:\tmp\configs-archive-20261128
+- [x] 客户交付包 D:\meikong-sdk-customer.zip（745MB）：精简 SDK + 客户上手包（课程笔记 + 模拟器 + 指南）
+- [x] 交付 ZIP 中文名编码修复（Python zipfile 重打，UTF-8 flag），详见 `docs/fixes.md` #6
 
 ## PC 模拟器构建（Windows，不接板子）
 

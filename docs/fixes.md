@@ -84,3 +84,31 @@ source "apps-hstudio-bakebox/Kconfig"                            # source 列表
 - 工具链路径靠环境变量 `HSTUDIO_PATH`（预设里用 `$env{HSTUDIO_PATH}/mingw32`）
 - 运行时需要 4 个 DLL 与 exe 同目录：SDL2.dll、libstdc++-6.dll、
   libgcc_s_dw2-1.dll、libwinpthread-1.dll（均在 D:\HStudioEnvironment\mingw32\bin）
+
+## 6. 交付 ZIP 中文文件名编码（bsdtar 无 UTF-8 标记）
+
+**现象**：用 Windows 自带 `tar.exe -a -cf`（bsdtar）打的游戏交付包，中文目录名
+在 Windows 资源管理器里显示正常，但 Python `zipfile` / Linux `unzip` 解压乱码
+（`00-客户上手包` → `00-┐═╗º╔╧╩╓░ⁿ`）。
+
+**原因**：bsdtar 把中文写成 GBK 字节，却没有置位 ZIP general purpose bit 11
+（UTF-8 filename flag）。Windows 按本地 GBK 代码页解释正好正常，跨平台工具按
+CP437 解码就乱。
+
+**修复**：改用 Python `zipfile` 重打包，写入时自动置位 UTF-8 flag：
+
+```python
+with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+    for dirpath, dirnames, filenames in os.walk(src):
+        for d in dirnames:
+            arc = 'hcrtos/' + os.path.relpath(os.path.join(dirpath,d), src).replace('\\','/') + '/'
+            z.writestr(zipfile.ZipInfo(arc), b'')
+        for f in filenames:
+            arc = 'hcrtos/' + os.path.relpath(os.path.join(dirpath,f), src).replace('\\','/')
+            z.write(os.path.join(dirpath,f), arc)
+```
+
+关键点：顶层 arc 前缀必须固定写 `hcrtos/`（不能用 `os.path.dirname(src)` 的实际
+目录名 `meikong-sdk-customer`），这样解压到 `Z:\` 才与课程路径对齐。最终包
+`D:\meikong-sdk-customer.zip`，745 MB / 16756 条目，UTF-8 flag=True。
+**约定：以后打含中文路径的 ZIP 一律用 Python zipfile，不用 bsdtar。**
