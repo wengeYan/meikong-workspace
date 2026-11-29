@@ -39,13 +39,13 @@ cmake --build build --target mainLocal -j8
 
 ## 待原厂提供
 
-1. 美控应用版 defconfig（mkhmi 只有 BL 版，且选的还是改名前的 HSTUDIO_PROJECTOR）
-2. `cb_d3000_v10` 板级目录 / 板级 dts / 屏 dtsi
+1. ~~美控应用版 defconfig~~ ✅ 2026-11-29 已拿到（`.config`，bakebox 应用版）→ `configs/hichip_hc16xx_db_c3100_v30_bakebox_defconfig`
+2. ~~`cb_d3000_v10` 板级目录 / 板级 dts / 屏 dtsi~~ ✅ 2026-11-29 已拿到 `hc16xx-db-c3100-v30.dts`（板级实为 dbC3100v30，非 d3000）；屏 dtsi Z 盘自带（KS90EG 720×1280 MIPI）
 3. EEZ Studio 工程对应的 EEZ Studio 版本号（`demo3.eez-project`）
 4. bake 组件层对应的 hsvc 组件仓库地址（当前 .git 元数据损坏）
 
 ## 目录说明
 
-- `configs/` — 美控 defconfig 及衍生配置
-- `docs/` — 修复记录、平台整理报告
+- `configs/` — 美控 defconfig 及衍生配置（BL 版 mkhmi + 应用版 bakebox）
+- `docs/` — 修复记录、平台整理报告、原厂资料整合分析（09）
 - `patches/` — 对交付代码的修改（以补丁形式记录）
